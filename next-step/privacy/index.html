@@ -15,7 +15,7 @@
   <div class="wrap">
     <a class="back-link" href="/next-step/">&larr; Next Step</a>
 <h1>Privacy Policy</h1>
-<p class="updated">Effective: October 3, 2026 · Last updated: November 23, 2026</p>
+<p class="updated">Effective: October 3, 2026 · Last updated: December 9, 2026</p>
 
 <section>
 <p>Next Step is a companion app for eating disorder recovery. This policy explains what data
@@ -233,7 +233,10 @@ connect with a clinician and send messages. With an account, we store:</p>
   <li><strong>Photos</strong> you added to check-ins, in private cloud storage.</li>
   <li><strong>Messages and meal comments</strong> between you and clinicians you connect with,
   with any reactions and when they were read. If you delete a chat on your side, we keep a note
-  of how far you deleted it, so it stays deleted on all your devices.</li>
+  of how far you deleted it, so it stays deleted on all your devices. While you're signed in,
+  the app also keeps a copy of your chats on your phone, so a chat opens straight away; it's
+  erased when you sign out, sign in to another account, delete your account or erase the
+  app's data, and it's never in a backup file or Cloud Backup.</li>
   <li><strong>Practice chat:</strong> messages that clinicians in a practice, and you, write in
   a practice chat about you.</li>
   <li><strong>Questionnaires</strong> a clinician sends you: the questions as they were sent,
@@ -712,10 +715,11 @@ use these service providers to run Next Step:</p>
   and the clinician portal no longer send it anything.</li>
   <li><strong>Our previous providers.</strong> Until November 8, 2026, Render hosted our server
   and database, Cloudflare R2 stored photos and the records of deleted accounts, and Resend sent
-  account email. Until about late November 2026, a copy of data from before the move is kept,
-  unused, at Render and Cloudflare R2 as a fallback. It doesn't run Next Step (our old server
-  only answers with a maintenance message). Then it's deleted, along with Resend's records of
-  the emails we sent.</li>
+  account email. Until November 23, 2026, a copy of data from before the move was kept, unused,
+  at Render and Cloudflare R2 as a fallback. On November 23, 2026 we deleted it: our server,
+  database and its backups at Render, and our photo storage at Cloudflare R2. We also stopped
+  using Resend for Next Step; Resend keeps its records of the emails it sent for us under its
+  own retention rules.</li>
   <li><strong>Google</strong>, on Android: the app includes Google's ML Kit, which it uses only
   to scan a clinician's QR code. The scan itself happens on your phone. Google says ML Kit
   sends it information about the device and app, an ID for the installation, and performance
@@ -772,7 +776,8 @@ a new connection can be made right now.</p>
   <li><strong>Deleting your account:</strong> when you ask to delete a clinician account, its
   subscription stops renewing, and you aren't charged during the 30 days before the account is
   deleted. When it's deleted, the subscription is cancelled and our billing records go with
-  it. Deleting a practice cancels its subscription right away. If you paid for a
+  it, except the few kept for a while as described under <a href="#retention">How long we
+  keep it</a> (Billing records). Deleting a practice cancels its subscription right away. If you paid for a
   plan, we also ask Stripe to delete your customer record (your saved card and billing
   address, or country and postal code), so no one else in a practice can reach it. Stripe keeps its own records of past
   payments and invoices for as long as the law requires it to.</li>
@@ -798,7 +803,10 @@ a new connection can be made right now.</p>
   passkey or code is always a second step after your password, never a replacement for it.
   While email codes are on, changing your account's email address also needs a second
   step.</li>
-  <li>Repeated sign-in attempts are limited.</li>
+  <li>Repeated sign-in attempts are limited. To count them, and to limit sign-ups, password
+  resets, emailed codes and email changes, our server keeps recent requests in memory only,
+  for at most a day, listed by IP address and by a one-way code made from the email address
+  entered (never the address itself). It's lost whenever the server restarts.</li>
   <li>Photos are kept in private storage. The app and the portal get links to them that expire
   after 15 minutes; until then, anyone holding a link can open that photo.</li>
   <li>At AWS, our database, its backups, photos and our logs are encrypted when stored, and our
@@ -980,10 +988,10 @@ photo ZIP export isn't encrypted.</p>
   subscription, customer or payment page (never a name, email address or amount); they're kept
   for as long as those logs (400 days) and error reports (90 days) are. Stripe keeps payment and
   invoice records under its own retention rules.</li>
-  <li><strong>Our previous providers:</strong> until about late November 2026, Render and
-  Cloudflare R2 keep a copy of data from before November 8, 2026, unused, as a fallback,
-  including database backups, logs and photos, and Resend keeps its records of emails we sent.
-  Then they're deleted.</li>
+  <li><strong>Our previous providers:</strong> the copy of data from before November 8, 2026
+  that Render and Cloudflare R2 kept as a fallback, including database backups and photos, was
+  deleted on November 23, 2026. Resend keeps its records of emails it sent for us under its own
+  retention rules.</li>
 </ul>
 </section>
 
