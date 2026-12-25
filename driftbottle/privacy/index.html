@@ -98,8 +98,9 @@ data described here — in data protection law, the controller. You can reach us
   ever sees when you dropped it.</li>
   <li><strong>Bottles you pick up:</strong> when you pick up a bottle, its owner only sees
   that it was found — not who found it or where. The app doesn't show them when, either,
-  though an owner who checks often could notice roughly when it happened. The app tells
-  you this before you pick one up. Only you see when you found it.</li>
+  though an owner who checks often could notice roughly when it happened. They hear
+  about it when they next open the app, not as it happens. The app tells you this before
+  you pick one up. Only you see when you found it.</li>
   <li><strong>Labels and keepsakes:</strong> if you label a bottle you found, whoever
   picks it up after you sees that label, but not who drew it. The bottle's owner never
   sees it at all — not the picture, and not that there is one — because a label
@@ -172,6 +173,14 @@ bottles nobody has picked up yet), its location, and the accounts involved, and 
 remove content or restrict accounts. Staff actions like these are recorded in an
 internal audit log. Reports you file are shared with staff, not with the person you
 reported.</p>
+<p id="voice-check">Before a voice message is dropped, it's checked automatically: an AI
+service run by Cloudflare turns the speech into text, and the text is checked for banned
+words and for things like threats, hate and sexual content. If it's flagged, the bottle
+isn't dropped and we don't keep the recording. We don't keep the text either way. Our
+server log notes that an account's recording was refused and which kind of rule it
+broke, never what was said. The check can make mistakes; if you think it has, email us. If you'd
+rather a recording of your voice wasn't checked this way, write a text message
+instead.</p>
 <p id="reported-content">When a bottle or a label is reported, we keep a copy of what was
 reported for our moderators: the recording, text message or picture, the bottle's name,
 and the username and email address of the account that posted it (and of whoever drew
@@ -200,7 +209,10 @@ data it needs to do its job:</p>
   including server logs and database backups.</li>
   <li><strong>Cloudflare</strong> — sits in front of our server (it sees your IP address
   and the requests you make, including the position the app sends with them, on their
-  way through) and stores voice recordings and label images (Cloudflare R2).</li>
+  way through), stores voice recordings and label images (Cloudflare R2), and runs the AI
+  service that checks voice messages before they're dropped (Workers AI, see
+  <a href="#voice-check">Moderation</a>). Cloudflare says it doesn't use what that service
+  processes to train AI models, and keeps it only as long as it needs to do the check.</li>
   <li><strong>Resend</strong> — sends sign-in, verification, and account emails (your
   email address and the email content), and our moderators' alerts when something is
   reported. An alert carries only the reason chosen and reference numbers for the report
@@ -362,8 +374,8 @@ Ours are:</p>
   data the app is made of: without it there's no account and nothing to play, which is
   why there's no way to switch it off and keep playing.</li>
   <li><strong>To keep the service and the people on it safe</strong> — rate limiting,
-  finding and acting on abuse, moderation, the copy we keep of anything reported, and
-  blocks. Ground: our legitimate interest in a service people can use without being
+  finding and acting on abuse, moderation, the automatic check on voice messages, the
+  copy we keep of anything reported, and blocks. Ground: our legitimate interest in a service people can use without being
   harassed or harmed, weighed against the privacy of everyone involved.</li>
   <li><strong>To fix crashes and bugs</strong> — the crash and error reports described
   above. Ground: our legitimate interest in an app that works.</li>
@@ -377,7 +389,9 @@ Ours are:</p>
   keep what the law requires us to keep</strong>. Ground: a legal obligation.</li>
 </ul>
 <p>We send no marketing or promotional email, and we run no advertising or analytics
-trackers, so there's nothing here we ask your consent for. Where the ground is a
+trackers, so none of this rests on your consent. The app does ask you to agree before
+your first recording, because of the <a href="#voice-check">voice message check</a>, and
+if you'd rather not, you can write text messages instead. Where the ground is a
 legitimate interest, you can object to it — see <a href="#eu-rights">Your rights</a>
 below. Your device separately asks your permission for your location, for recording
 sound, and for your pictures; that permission belongs to your device and you can take it
@@ -423,10 +437,12 @@ United States, under the same kind of terms.</p>
 <p>To use any of these, email <a href="mailto:support@cipher.haus">support@cipher.haus</a> from
 the address on your account, so we know it's you. We'll answer within 30 days, and it
 costs nothing.</p>
-<p>Two things are decided automatically rather than by a person: the age check at sign-up
-and when the app starts, which can turn an account down or stop it working, and the limit
-that locks an account after too many failed sign-in attempts. Neither one profiles you or
-targets anything at you, and you can ask a person to look at it by emailing us.</p>
+<p>Three things are decided automatically rather than by a person: the age check at sign-up
+and when the app starts, which can turn an account down or stop it working; the limit
+that locks an account after too many failed sign-in attempts; and the filters that can
+refuse a name or a message, including the check on <a href="#voice-check">voice
+messages</a>. None of them profiles you or targets anything at you, and you can ask a
+person to look at it by emailing us.</p>
 <p>If you think we've got any of this wrong, you can complain to a data protection
 regulator: in the EEA, the supervisory authority where you live, where you work, or where
 you think the problem happened; in the UK, the Information Commissioner's Office. We'd
