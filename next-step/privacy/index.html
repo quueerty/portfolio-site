@@ -70,8 +70,8 @@ described here. You can reach us at <a href="mailto:support@cipher.haus">support
   answers, unless you ask us to delete it. The details are below.</li>
   <li>Deleting your account locks it at once and deletes it 30 days later. Until then your
   connections are paused, and you can keep the account by signing in again.</li>
-  <li>If you're a clinician and you subscribe to a paid plan, you pay on Stripe's own pages.
-  Stripe handles your card; we never see it. Clients never pay.</li>
+  <li>If you're a clinician and you subscribe to a paid plan, you pay through Stripe's secure
+  form. Stripe handles your card; we never see it. Clients never pay.</li>
 </ul>
 </section>
 
@@ -810,7 +810,8 @@ they work in, as described above. We also use these service providers to run Nex
   measurements, for diagnostics and usage analytics.</li>
   <li><strong>Stripe</strong> processes payments for clinicians who subscribe to a paid plan in
   the clinician portal. You enter your payment details, email address, name and billing address
-  (or only its country and postal code) on Stripe's own pages, and Stripe emails you receipts
+  (or only its country and postal code) in Stripe's secure form, which opens inside the
+  portal. What you type there goes straight to Stripe, not to us. Stripe emails you receipts
   and a reminder before each renewal. We send Stripe a random ID for your account or practice
   (and, for a practice, for the clinician paying), which plan you chose, and the addresses to
   return you to the portal; never your name, your email address or anything about your
@@ -838,13 +839,13 @@ can connect with. Clients never pay, and see nothing about plans or prices, apar
 a new connection can be made right now.</p>
 <ul>
   <li><strong>What we keep:</strong> Stripe's IDs for the customer and the subscription, the
-  subscription's status, which plan it's for, and when it renews or ends. While you're on
-  Stripe's payment page, we also keep that page's ID, for up to about 35 minutes. We don't keep
+  subscription's status, which plan it's for, and when it renews or ends. While
+  Stripe's payment form is open, we also keep its ID, for up to about 35 minutes. We don't keep
   card numbers or bank details.</li>
   <li><strong>Who sees usage:</strong> a practice's owners see how many clients each member has
   connected through the practice; members see the practice's total. Owners' changes to a
   member's limit are recorded in our access records.</li>
-  <li><strong>Agreeing to the Terms:</strong> when you continue to Stripe's payment page for a
+  <li><strong>Agreeing to the Terms:</strong> when you continue to Stripe's payment form for a
   paid plan, we record that you agreed to our Terms and that the plan renews automatically,
   which version of the Terms, and when.</li>
   <li><strong>Practice plans:</strong> a practice's owner pays one price for the practice,
@@ -1071,7 +1072,7 @@ photo ZIP export isn't encrypted.</p>
   removed.</li>
   <li><strong>Billing records (clinicians with a paid plan):</strong> until the account or
   practice is deleted. A record that a Stripe notification was processed (its ID and type,
-  nothing else) is kept for 30 days. The ID of an open Stripe payment page is kept for up to
+  nothing else) is kept for 30 days. The ID of an open Stripe payment form is kept for up to
   about 35 minutes. A call to Stripe still to be made (for example, a cancellation or a customer deletion)
   keeps its Stripe ID until Stripe confirms it, or, if Stripe refuses it, until we've finished
   it by hand. Some lines in our server logs and error reports can include Stripe's IDs for a
