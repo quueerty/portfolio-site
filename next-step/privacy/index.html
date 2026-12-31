@@ -60,7 +60,8 @@ described here. You can reach us at <a href="mailto:support@cipher.haus">support
   <li>We don't sell your data. Next Step has no ads and doesn't track you across other apps or
   websites. The only usage and performance data it sends is the crash and performance
   reporting described below, if you choose to share it, and, on Android, the diagnostics
-  Google's ML Kit sends.</li>
+  Google's ML Kit sends. If you turn on message alerts, Google delivers them, without learning
+  who wrote or what they sent.</li>
   <li>Some things aren't removed the way you might expect. For example, if you revoke a
   clinician's access, your messages with them are hidden but stay on our server until one of
   you deletes your account. And if a clinician deletes their account, their messages stay in
@@ -128,7 +129,8 @@ copy of the ZIP. If the app closes during a restore, that copy can stay in the a
 files until your phone clears them.</p>
 <p>Check-in reminders are scheduled on your phone. Nothing is sent from a server. They're off
 until you turn them on, and by default the notification only says "A check-in is ready when
-you are."</p>
+you are." Message alerts, which need an account, are different: Google delivers them (see
+<a href="#message-alerts">Message alerts</a>).</p>
 
 <h3 id="what-leaves">What leaves your phone without an account</h3>
 <p>Nothing from Next Step itself, unless you choose to share crash reports. If you do, the app
@@ -826,6 +828,17 @@ they work in, as described above. We also use these service providers to run Nex
   to scan a clinician's QR code. The scan itself happens on your phone. Google says ML Kit
   sends it information about the device and app, an ID for the installation, and performance
   measurements, for diagnostics and usage analytics.</li>
+  <li id="message-alerts"><strong>Google, for message alerts</strong> (Android, off until you turn
+  them on in Settings, under Care Team): Google's Firebase Cloud Messaging delivers a notification
+  when your care team sends you a message or a questionnaire. When you turn alerts on, Google gives
+  this copy of the app an address, and may get information about the app and device to do so. For
+  each alert, our server sends Google that address and the same words every time: "There's something
+  new for you. Open it whenever you're ready." We never send Google your name or account, who wrote
+  to you, or what they sent. Google can tell that Next Step is on the phone and when an alert was
+  sent. We keep the address with your account, with when you last opened the app and when we last
+  sent an alert, until you turn alerts off, erase the app's data while online or delete your
+  account, or Google tells us the address no longer works. If you sign out, we stop using it. After 60 days
+  without opening the app, we stop using it and delete it.</li>
   <li><strong>Stripe</strong> processes payments for clinicians who subscribe to a paid plan in
   the clinician portal. You enter your payment details, email address, name and billing address
   (or only its country and postal code) in Stripe's secure form, which opens inside the
