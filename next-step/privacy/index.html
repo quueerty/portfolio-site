@@ -824,7 +824,8 @@ they work in, as described above. We also use these service providers to run Nex
   through mobile carriers.</li>
   <li><strong>Cloudflare</strong> runs the DNS for our server's and the portal's addresses,
   which tells phones and browsers where to find them. It doesn't store your data, and the app's
-  and the portal's traffic doesn't pass through it.</li>
+  and the portal's traffic doesn't pass through it. Cloudflare also delivers these web pages
+  (see <a href="#website">This website</a>).</li>
   <li><strong>Sentry</strong> receives crash reports and performance samples from copies of the
   app from before our November 8, 2026 update (only if you choose to share them), until
   the app is updated, as described under <a href="#crash-reports">Crash reports</a>. Our server
@@ -1197,8 +1198,9 @@ chooses to share crash reports, it sends the reports described above.</p>
 
 <section>
 <h2 id="website">This website and tracking</h2>
-<p>These pages are hosted on GitHub Pages. GitHub logs the IP address of visitors. The pages
-have no cookies, scripts, analytics or advertising.</p>
+<p>These pages are hosted on GitHub Pages and delivered through Cloudflare, so both receive the
+IP address and browser details of visitors. The pages have no cookies, scripts, analytics or
+advertising.</p>
 <p>Next Step and these pages don't track you across other apps or websites, and no other
 company tracks you across sites through them. Because there's no tracking to switch off, a
 browser's Do Not Track signal doesn't change anything here.</p>
