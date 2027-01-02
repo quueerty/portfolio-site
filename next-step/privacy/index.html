@@ -68,7 +68,7 @@ described here. You can reach us at <a href="mailto:support@cipher.haus">support
   your conversation with them, and questionnaires they sent you stay with you. And if you
   delete your account as a client, each clinician who kept notes or questionnaires about you
   keeps a read-only copy of their notes and of the questionnaires they sent you, with your
-  answers, unless you ask us to delete it. The details are below.</li>
+  answers, and decides how long to keep it. You can ask for it to be deleted. The details are below.</li>
   <li>Deleting your account locks it at once and deletes it 30 days later. Until then your
   connections are paused, and you can keep the account by signing in again.</li>
   <li>If you're a clinician and you subscribe to a paid plan, you pay through Stripe's secure
@@ -278,9 +278,10 @@ connect with a clinician and send messages. With an account, we store:</p>
   <li><strong>What a clinician writes about you:</strong> notes a connected clinician keeps
   about you (general notes and session notes), a nickname they can give you in their own
   client list, and, if they see you through a practice, the dates you started and left its
-  treatment programs. Only that clinician can read their notes and nickname for you. If you agree,
+  treatment programs. Only that clinician can read their notes and nickname for you, unless they see you
+  through a practice (see <a href="#practice-records">If a clinician sees you through a practice</a>). If you agree,
   the practice's program staff can also read and change your program dates. You can't see any of
-  these in the app, and other clinicians and our staff can't see them either.</li>
+  these in the app. Apart from that, other clinicians and our staff can't see them either.</li>
   <li><strong>Your confirmations:</strong> when you confirmed that you're 13 or older, when you
   agreed to this policy and our Terms (and which version), and when you gave your separate
   consent under our Consumer Health Data Privacy Policy (and which version). If you let a
@@ -428,10 +429,27 @@ can't be used for a family account.</p>
   were active when they deleted their account. If your connection with them had ended, or was
   never approved, your conversation with them is deleted.</li>
   <li>If you delete your account, each clinician who kept notes about you, including one you removed or whose connection with you ended, keeps a read-only copy of their notes, under their nickname for you, or your name if they could see it. A clinician you're still connected with when you delete your account also keeps the questionnaires they sent you, with your answers (photo answers removed), unless your questionnaire sharing with them was turned off. The clinician keeps the copy until they delete it or their account. We keep these copies on the clinician's behalf, as their processor: the clinician decides what happens to them, within the limits below. They can also save the copy outside
-  Next Step. To keep questionnaires out of a clinician's copy, remove that clinician, or turn off questionnaire sharing with them, before you delete your account. Removing a clinician doesn't keep their notes out. You can also email us at <a href="mailto:support@cipher.haus">support@cipher.haus</a> from your account's email address to have these copies deleted. We reply to that address with a one-time code and delete the copies once you answer from the same address with it. Our staff see only who keeps a copy, its date and how many notes and questionnaires it holds, never what's in it, and the clinician isn't told. With each copy we keep a coded form of your email address (not the address itself), which the clinician never sees, so we can find the copy if you ask. Withdrawing your consent doesn't stop these copies if you later
+  Next Step. To keep questionnaires out of a clinician's copy, remove that clinician, or turn off questionnaire sharing with them, before you delete your account. Removing a clinician doesn't keep their notes out. You can also email us at <a href="mailto:support@cipher.haus">support@cipher.haus</a> from your account's email address to ask for these copies to be deleted. We reply to that address with a one-time code, and once you answer from the same address with it, we pass your request to each clinician who keeps a copy, within ten days. The clinician decides, and may have to keep their notes for some years by law. We delete a copy ourselves only if you were under 13, if the law requires it, or if the copy was made before [DATE], when we promised to delete copies on request. Our staff see only who keeps a copy, its date and how many notes and questionnaires it holds, never what's in it. The clinician sees which copy you asked about, by the name the copy already shows, and the date you asked. With each copy we keep a coded form of your email address (not the address itself), which the clinician never sees, so we can find the copy if you ask. Withdrawing your consent doesn't stop these copies if you later
   delete your account.</li>
   <li>If your clinicians belong to a practice together, they can use a shared practice chat
   about you. Only you and clinicians in that practice whom you've approved can see it.</li>
+  <li id="practice-records">If a clinician sees you through a practice, the practice is responsible for the records
+  its clinicians keep about you. So:
+  <ul>
+    <li>The practice's owners can download a copy of those records: the clinician's notes, program
+    dates, messages, questionnaires and the check-ins you share with that clinician. An owner can do
+    this without being connected with you. We keep a record each time.</li>
+    <li>When the clinician leaves the practice, it keeps a copy of their notes about you, and the
+    clinician keeps their own. The practice's owners can see that there are notes, but not what
+    they say. They choose a clinician to take over, and only that clinician can read the notes, once you've
+    approved a connection with them. If you don't approve them, they can't.</li>
+    <li>If the practice leaves Next Step, its owners have 30 days to download its records, including any notes it
+    kept from clinicians who left. Then we delete them and end your connections with the practice's clinicians.
+    Your account, messages and questionnaires stay with you.</li>
+    <li>If you delete your account, notes the practice kept from a clinician who left are deleted with it,
+    unless a clinician you approved had taken over. That clinician then keeps them in their copy,
+    described above.</li>
+  </ul></li>
   <li>If a clinician sees you through a practice and you agree, the practice can use information
   about your care there to run and review its programs. This includes your care connection and
   program dates, and totals worked out from questionnaire scores, including earlier ones. The
@@ -755,7 +773,10 @@ describes how they'll work when they are.</p>
     <li>if you're a clinician with a paid plan, a notice sent only when the plan's price is
     going to change, at least 30 days before, to your account's email address.</li>
     <li>if you're a clinician, an email that a client you were connected with deleted their
-    account and that your notes for them (and the questionnaires you sent them, if you were still connected and they were sharing questionnaires with you) are kept, read-only, under Former clients in the portal, with a suggestion to export them promptly, because we delete that copy if the person asks us to or if we learn they were under 13, and it is deleted with your account. It doesn't name the client. It goes only if a copy is kept for you and your email address is confirmed.</li>
+    account and that your notes for them (and the questionnaires you sent them, if you were still connected and they were sharing questionnaires with you) are kept, read-only, under Former clients in the portal, with a suggestion to export them promptly, because we delete that copy if we learn the person was under 13 or if the law requires it, and it is deleted with your account. It doesn't name the client. It goes only if a copy is kept for you and your email address is confirmed.</li>
+    <li>if you're a clinician, an email that a former client asked for the copy you keep to be
+    deleted. It doesn't name the client; Former clients in the portal shows which copy it is. It
+    goes only if your email address is confirmed.</li>
     <li>an email that your account has been deleted, saying what we keep and for how long. It
     names nothing from your account and goes only if your email address is confirmed. If you're
     a clinician, the email that your account will be deleted also says you can still download
@@ -1037,12 +1058,11 @@ photo ZIP export isn't encrypted.</p>
   the practice is deleted. A clinician's account deletion leaves their messages in it.</li>
   <li><strong>Questionnaires and answers:</strong> until the client deletes their account. A
   clinician's account deletion, or the end of a connection, doesn't remove them. When the client
-  deletes their account, the clinician who sent them keeps a read-only copy with the answers (photo answers removed) if they were still connected and the client's questionnaire sharing with them wasn't turned off, until the clinician deletes it or their account, or we delete it at the client's
-  request. A copy the clinician saved outside Next Step isn't removed by any of these.</li>
+  deletes their account, the clinician who sent them keeps a read-only copy with the answers (photo answers removed) if they were still connected and the client's questionnaire sharing with them wasn't turned off, until the clinician deletes it or their account, or we delete it in one of the cases in <a href="/next-step/delete-account/">Delete your account</a>. The client can ask, through us, for it to be deleted; the clinician decides. A copy the clinician saved outside Next Step isn't removed by any of these.</li>
   <li><strong>Clinicians' notes, nicknames and program dates:</strong> until the clinician deletes their
   account or the client deletes theirs. Ending a connection doesn't delete them, and they come
   back if you reconnect. When a client deletes their account, each clinician who kept notes about them, whether or not they were still connected, keeps a read-only copy, under their nickname for the client, or the client's name if they could see it, until
-  they delete it or their account, or we delete it at the client's request. A copy the clinician
+  they delete it or their account, or we delete it in one of the cases in <a href="/next-step/delete-account/">Delete your account</a>. The client can ask, through us, for it to be deleted; the clinician decides. A copy the clinician
   saved outside Next Step isn't removed by any of these.</li>
   <li><strong>Records of clinicians' use of former-client copies:</strong> each time a
   clinician lists, opens, exports or deletes a copy, we record which copy, what they did and
@@ -1102,7 +1122,7 @@ photo ZIP export isn't encrypted.</p>
   <li><strong>Database backups:</strong> our database is backed up automatically, and the
   backups are kept for 35 days. Deleted data, including affirmations you withdrew and research
   details and answers, can remain in a backup made before you deleted it until that backup
-  expires. If we ever have to restore our database from a backup, a clinician's copy for a former client made after that backup can be lost. Copies that were deleted, by the clinician or by our staff at your request, stay deleted: we keep a record of each deleted copy's ID and the date outside the database, and delete it again.</li>
+  expires. If we ever have to restore our database from a backup, a clinician's copy for a former client made after that backup can be lost. Copies that were deleted, by the clinician or by our staff, stay deleted: we keep a record of each deleted copy's ID and the date outside the database, and delete it again.</li>
   <li><strong>Crash and error reports</strong> in our error-monitoring service are kept for 90
   days. They're stored in our database, so a copy can stay in its backups for up to 35 days
   after that. Reports sent to Sentry, before our November 8, 2026 update or by older copies of
